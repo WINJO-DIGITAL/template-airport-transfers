@@ -1,0 +1,29 @@
+# Crownline Executive Transfers (WINJO Digital Template Preview)
+
+> Example template website for a UK airport transfer and executive chauffeur business serving Manchester, Liverpool and UK airports. All business details, phone numbers, fares and reviews are example/template data created by WINJO Digital.
+
+## Services
+- Airport transfers (one-way and return)
+- Executive chauffeur travel
+- Meet & greet airport pickups with live flight tracking
+- Corporate accounts with monthly invoicing
+
+## Fleet
+- Executive Saloon: up to 3 passengers, 2 suitcases
+- Luxury MPV / 8-Seater: up to 8 passengers, 8 suitcases
+- Electric Executive: up to 3 passengers, 2 suitcases
+
+## Airports covered
+Manchester, Liverpool John Lennon, Leeds Bradford, East Midlands, Birmingham, London Heathrow, London Gatwick, London Stansted, London Luton, London City.
+
+## Contact (example)
+- Phone: 01253 496009
+- WhatsApp: 07700 900109
+- Email: bookings@example.com
+- Hours: 24/7
+
+## Key pages
+- [Home](https://template-airport-transfers.vercel.app/)
+- [Fleet](https://template-airport-transfers.vercel.app/#fleet)
+- [Routes & fares](https://template-airport-transfers.vercel.app/#routes)
+- [FAQ](https://template-airport-transfers.vercel.app/#faq)
