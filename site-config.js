@@ -63,6 +63,8 @@ window.SITE_CONFIG = {
     headline: "Arrive relaxed.",
     headlineAccent: "Travel first class, every mile.",
     sub: "Punctual, licensed chauffeurs, flight tracking and meet & greet as standard. Fixed fares quoted upfront — no meters, no surprises.",
+    image: "assets/images/hero-executive-s-class.jpg",
+    imageAlt: "Black executive saloon used for airport transfers (example photo)",
     points: [
       "Fixed fares, confirmed before you travel",
       "Flight tracking & free waiting on delays",
@@ -83,7 +85,11 @@ window.SITE_CONFIG = {
       "Other / Custom"
     ],
     vehicles: ["Executive Saloon", "Luxury MPV / 8-Seater", "Electric Executive"],
-    submitLabel: "Send Quote via WhatsApp",
+    submitLabel: "Request My Quote",
+    whatsappLabel: "Send via WhatsApp Instead",
+    endpoint: "/api/enquiry",          // Vercel function that emails the lead (see api/enquiry.js)
+    successTitle: "Thank you — your quote request has been received.",
+    successText: "We'll confirm your fixed fare shortly. Need a faster answer? Call or WhatsApp us.",
     privacyNote: "Your details are only used to quote for your journey. (Template wording — link your privacy policy.)"
   },
 
@@ -99,6 +105,7 @@ window.SITE_CONFIG = {
   fleet: [
     {
       id: "saloon", type: "saloon", name: "Executive Saloon",
+      image: "assets/images/fleet-executive-saloon.jpg", imageAlt: "Black Mercedes-Benz E-Class executive saloon (example photo)",
       example: "e.g. Mercedes-Benz E-Class or similar",
       desc: "Quiet, comfortable and ideal for business travellers, couples and airport runs.",
       passengers: 3, suitcases: 2, handLuggage: 2,
@@ -106,6 +113,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "mpv", type: "mpv", name: "Luxury MPV / 8-Seater",
+      image: "assets/images/fleet-luxury-mpv.jpg", imageAlt: "Black Mercedes-Benz V-Class luxury MPV (example photo)",
       example: "e.g. Mercedes-Benz V-Class or similar",
       desc: "Extra space for families, groups and golf bags, with room for plenty of luggage.",
       passengers: 8, suitcases: 8, handLuggage: 4,
@@ -113,6 +121,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "electric", type: "electric", name: "Electric Executive",
+      image: "assets/images/fleet-electric-executive.jpg", imageAlt: "Mercedes-Benz EQE electric executive saloon (example photo)",
       example: "e.g. Tesla Model S / Mercedes EQE or similar",
       desc: "Silent, zero-emission travel for eco-conscious clients and corporate ESG policies.",
       passengers: 3, suitcases: 2, handLuggage: 2,
@@ -181,6 +190,7 @@ window.SITE_CONFIG = {
   /* ---------- Footer ---------- */
   footer: {
     about: "Premium airport transfers and executive chauffeur services for business and leisure travellers.",
-    credit: "Template by WINJO Digital"
+    credit: "Template by WINJO Digital",
+    photoCredits: "Example photos: Dinkun Chen, Alexander Migl & Ethan Llamas via Wikimedia Commons (CC BY-SA 4.0)"
   }
 };

@@ -342,3 +342,52 @@ button, input, select { font: inherit; }
 @media (max-width: 680px) {
   .hero-copy .hero-ctas { display: none; } /* Call & WhatsApp are in the sticky mobile bar */
 }
+
+/* ---------- Real photography ---------- */
+.hero-photo {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 70%;
+  pointer-events: none; z-index: 0;
+}
+.hero-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%;
+  opacity: 0.85; display: block;
+}
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, var(--obsidian) 0%, rgba(11, 14, 20, 0.92) 28%, rgba(11, 14, 20, 0.45) 55%, rgba(11, 14, 20, 0.25) 100%),
+    linear-gradient(180deg, rgba(11, 14, 20, 0.2) 0%, rgba(11, 14, 20, 0) 40%, var(--obsidian) 100%);
+}
+.hero-grid { z-index: 1; }
+
+.fleet-visual { padding: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.fleet-visual img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  display: block; transition: transform .5s ease;
+}
+.fleet-card:hover .fleet-visual img { transform: scale(1.04); }
+.fleet-visual svg { padding: 28px 20px 12px; }
+
+/* ---------- Quote form: honeypot, WhatsApp alternative, status ---------- */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.quote-card { position: relative; }
+.quote-wa { margin-top: 10px; }
+.btn:disabled { opacity: 0.7; cursor: progress; transform: none; }
+.quote-status {
+  margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-size: 0.92rem;
+  border: 1px solid var(--line); background: var(--gold-soft);
+}
+.quote-status strong { display: block; color: var(--platinum); font-family: var(--font-head); margin-bottom: 4px; }
+.quote-status span { color: #C9CFDA; }
+.quote-status.is-error { border-color: rgba(255, 138, 128, 0.5); background: rgba(255, 138, 128, 0.08); }
+.quote-status-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.quote-status-links a { color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.photo-credits { flex-basis: 100%; font-size: 0.78rem; opacity: 0.8; }
+
+@media (max-width: 1024px) {
+  .hero-photo { width: 100%; height: 46%; bottom: auto; }
+  .hero-photo img { opacity: 0.5; }
+  .hero-photo::after {
+    background: linear-gradient(180deg, rgba(11, 14, 20, 0.55) 0%, rgba(11, 14, 20, 0.7) 60%, var(--obsidian) 100%);
+  }
+}

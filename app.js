@@ -59,6 +59,13 @@
     if (C.templateNotice && C.templateNotice.text) $("#template-notice-text").textContent = C.templateNotice.text;
   }
 
+  /* ---------- Hero photo ---------- */
+  var heroImg = $("#hero-photo");
+  if (heroImg && C.hero && C.hero.image) {
+    heroImg.src = C.hero.image;
+    if (C.hero.imageAlt) heroImg.alt = C.hero.imageAlt;
+  }
+
   /* ---------- Hero points ---------- */
   var hp = $("#hero-points");
   if (hp && C.hero && C.hero.points) {
@@ -124,7 +131,9 @@
   if (fg && C.fleet) {
     fg.innerHTML = C.fleet.map(function (v) {
       return '<article class="fleet-card">' +
-        '<div class="fleet-visual">' + (VEHICLES[v.type] || VEHICLES.saloon) + "</div>" +
+        '<div class="fleet-visual">' + (v.image
+          ? '<img src="' + esc(v.image) + '" alt="' + esc(v.imageAlt || v.name) + '" width="1600" height="900" loading="lazy" decoding="async">'
+          : (VEHICLES[v.type] || VEHICLES.saloon)) + "</div>" +
         '<div class="fleet-body">' +
         "<h3>" + esc(v.name) + "</h3>" +
         (v.example ? '<p class="fleet-example">' + esc(v.example) + "</p>" : "") +
@@ -348,15 +357,97 @@
     if ($('.form-step[data-step="3"]').classList.contains("is-active")) renderSummary();
   });
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!validate(1)) { showStep(1); return; }
-    if (!validate(2)) { showStep(2); return; }
-    if (!validate(3)) return;
+  function ukDateIso(v) { return ukDate(v); }
+
+  function payload() {
+    var f = form.elements;
+    var dest = /custom|other/i.test(f.airport.value) ? f.customDest.value.trim() : f.airport.value;
+    return {
+      _hp: f._hp ? f._hp.value : "",
+      journey: f.journey.value,
+      pickup: f.pickup.value.trim(),
+      destination: dest,
+      date: ukDateIso(f.date.value),
+      time: f.time.value,
+      returnDate: isReturn() ? ukDateIso(f.returnDate.value) : "",
+      returnTime: isReturn() ? f.returnTime.value : "",
+      passengers: f.passengers.value,
+      luggage: f.luggage.value,
+      vehicle: f.vehicle.value,
+      flight: f.flight.value.trim().toUpperCase(),
+      name: f.name.value.trim(),
+      phone: f.phone.value.trim(),
+      email: f.email.value.trim()
+    };
+  }
+
+  function whatsappUrl() {
     var lines = ["*Airport Transfer Quote Request*", ""].concat(collect().map(function (r) { return r[0] + ": " + r[1]; }));
     lines.push("", "Sent from " + (B.name || "the website"));
-    var url = waBase + "?text=" + encodeURIComponent(lines.join("\n"));
-    window.open(url, "_blank", "noopener");
+    return waBase + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function checkAllSteps() {
+    if (!validate(1)) { showStep(1); return false; }
+    if (!validate(2)) { showStep(2); return false; }
+    if (!validate(3)) { showStep(3); return false; }
+    return true;
+  }
+
+  function status(kind, html) {
+    var el = $("#quote-status");
+    if (!el) return;
+    el.hidden = !html;
+    el.className = "quote-status" + (kind ? " is-" + kind : "");
+    el.innerHTML = html || "";
+  }
+
+  function fallbackLinks() {
+    var bits = [];
+    if (B.phoneDial) bits.push('<a href="tel:' + esc(B.phoneDial) + '">Call ' + esc(B.phone) + "</a>");
+    if (F.whatsapp !== false && B.whatsappIntl) bits.push('<a href="' + esc(whatsappUrl()) + '" target="_blank" rel="noopener">Send via WhatsApp</a>');
+    return bits.length ? '<div class="quote-status-links">' + bits.join("") + "</div>" : "";
+  }
+
+  var waBtn = $("#quote-whatsapp");
+  if (waBtn) {
+    waBtn.addEventListener("click", function () {
+      if (!checkAllSteps()) return;
+      window.open(whatsappUrl(), "_blank", "noopener");
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!checkAllSteps()) return;
+    var btn = $("#quote-submit");
+    var label = btn.querySelector("span");
+    var original = label ? label.textContent : "";
+    btn.disabled = true;
+    if (label) label.textContent = "Sending…";
+    status("", "");
+
+    fetch(QF.endpoint || "/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload())
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok && data.ok, data: data }; });
+    }).then(function (r) {
+      if (r.ok) {
+        status("success", "<strong>" + esc(QF.successTitle || "Thank you — your quote request has been received.") + "</strong><span>" +
+          esc(QF.successText || "We'll confirm your fixed fare shortly.") + "</span>" + fallbackLinks());
+        form.reset();
+      } else {
+        var msg = (r.data && r.data.errors && r.data.errors.join(" ")) || (r.data && r.data.error) || "Sorry, we couldn't send your request.";
+        status("error", "<strong>" + esc(msg) + "</strong>" + fallbackLinks());
+      }
+    }).catch(function () {
+      status("error", "<strong>Sorry, we couldn't send your request. Please call or WhatsApp us.</strong>" + fallbackLinks());
+    }).then(function () {
+      btn.disabled = false;
+      if (label) label.textContent = original;
+    });
   });
 
   // Pre-fill vehicle / destination from fleet & route cards
